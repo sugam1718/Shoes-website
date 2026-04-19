@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <div>
+          <h1>Products</h1>
+          <p class="sub">Search, sort, filter — then add items to your cart.</p>
+        </div>
+        <button class="cart-btn" id="openCart" aria-haspopup="dialog" aria-controls="cartDrawer" aria-label="Open cart">
+          🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+
+      <div class="controls">
+        <!-- Rating -->
+        <div class="control">
+          <label for="rating">Choose rating</label>
+          <select name="rating" id="rating">
+            <option value="4">4 and up</option>
+            <option value="3">3 and up</option>
+            <option value="2">2 and up</option>
+            <option value="1">1 and up</option>
+          </select>
+        </div>
+
+        <!-- Price -->
+        <div class="control">
+          <label for="price">Choose price</label>
+          <select name="price" id="price">
+            <option value="10000">All</option>
+            <option value="100">under $100</option>
+            <option value="50">under $50</option>
+            <option value="25">under $25</option>
+          </select>
+        </div>
+
+        <!-- Search -->
+        <div class="search">
+          <label for="q">Search</label>
+          <input type="search" id="q" placeholder="Type a product name…">
+        </div>
+
+        <!-- Sort -->
+        <div class="sorter">
+          <label for="sort">Sort</label>
+          <select id="sort">
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+            <option value="rating-desc">Rating: High → Low</option>
+            <option value="name-asc">Name: A → Z</option>
+          </select>
+        </div>
+
+        <!-- Brands -->
+        <div id="checkboxes" class="brands" aria-label="Filter by brand">
+          <label class="brand"><input type="checkbox" onchange="check('Adidas')" checked id="adidas" name="adidas" value="Adidas"> Adidas</label>
+          <label class="brand"><input type="checkbox" onchange="check('Crocs')" checked id="crocs" name="crocs" value="Crocs"> Crocs</label>
+          <label class="brand"><input type="checkbox" onchange="check('Nike')" checked id="nike" name="nike" value="Nike"> Nike</label>
+          <label class="brand"><input type="checkbox" onchange="check('Puma')" checked id="puma" name="puma" value="Puma"> Puma</label>
+          <label class="brand"><input type="checkbox" onchange="check('Under Armour')" checked id="under" name="under" value="Under Armour"> Under Armour</label>
+        </div>
+      </div>
+
+      <div class="chips" id="chips"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="main" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <div class="wrap" style="padding:14px 16px;">
+      <small>Demo cart • Images via brand product pages / Amazon/Nike</small>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart" aria-modal="true" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-title">Your Cart</div>
+      <div>
+        <button class="btn" id="clearCart" title="Remove all items">Clear</button>
+        <button class="btn" id="closeCart" aria-label="Close cart">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="row"><span>Items</span> <strong id="cartItemsCount">0</strong></div>
+      <div class="row"><span>Subtotal</span> <strong id="cartSubtotal">$0.00</strong></div>
+      <div class="row"><span class="muted">Taxes & shipping calculated at checkout</span></div>
+      <button class="btn primary block" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="product.js" defer></script>
+</body>
+</html>
